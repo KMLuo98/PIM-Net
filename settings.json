@@ -1,0 +1,48 @@
+{
+  "sites": 128,
+  "steps": 384,
+  "dt": 0.07,
+  "U": 10.2,
+  "switches": [98, 286],
+  "subintervals": [0.0, 0.06, 0.20, 0.50, 0.80, 0.94, 1.0],
+  "quadrature_order": 20,
+  "taylor_order": 12,
+  "sigma": 0.0241913855578959,
+  "field_scale": 0.014,
+  "state_scales": [0.002, 0.006],
+  "loss_weights": [1.0, 0.5, 1.0, 32.0, 10.0],
+  "seed": 17,
+  "updates": 175,
+  "learning_rates": [0.002, 0.003, 0.001, 0.004],
+  "min_lr": 0.00003,
+  "max_grad_norm": 2.0,
+  "ablation": {
+    "seeds": [17, 23, 41],
+    "initial_levels": [17, 9],
+    "field_scale": 0.15,
+    "state_table_lr_factors": [[1, 1], [8, 10]],
+    "field_table_lr_factors": [1, 8]
+  },
+  "pulse": {
+    "phase_pi": 0.125,
+    "phase_grid_pi": {"first": 1, "last": 24, "denominator": 96},
+    "window_steps": [-1, 1],
+    "exclude_training_grid": true,
+    "threshold_interpolation": "linear",
+    "samples_per_step": 48,
+    "target_fidelity": 0.90,
+    "dimer_midpoints": 384,
+    "scaled_time_max": 0.84,
+    "scaled_time_steps": 24
+  },
+  "tebd": {
+    "onsite_bonds": "even",
+    "splitting_orders": [2, 2, 4, 4, 2, 2],
+    "chi": {"training_curve": 64, "controls": 64, "long": 64, "pulse_sequence": 128, "reference": 128}
+  },
+  "tdvp": {
+    "sites_per_update": 2,
+    "sweeps": ["left_to_right", "right_to_left"],
+    "chi": {"profiles": 128, "timing": 128, "single_pulse": 64, "order": 48, "size_S0": 20, "size_S1": 16}
+  }
+}
